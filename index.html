@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SolConecta Oaxaca — Energía limpia y comunitaria</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --teal-700:#00695c;
+      --teal-500:#00bfa5;
+      --bg:#f4f9f9;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --accent:#0284c7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', sans-serif;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    header.site-header{
+      background: linear-gradient(90deg,var(--teal-700),var(--teal-500));
+      color:white;
+      padding:2.2rem 1rem;
+      text-align:center;
+    }
+    header.site-header h1{margin:0;font-size:1.9rem}
+    header.site-header p{margin:.4rem 0 0;font-weight:300}
+    nav.main-nav{
+      background:#044e4a;
+      display:flex;
+      gap:.25rem;
+      justify-content:center;
+      flex-wrap:wrap;
+      position:sticky; top:0; z-index:1000;
+      padding:.35rem;
+    }
+    nav.main-nav a{
+      color:white;
+      text-decoration:none;
+      padding:.6rem .9rem;
+      border-radius:8px;
+      font-weight:600;
+      transition:transform .18s, background .18s;
+    }
+    nav.main-nav a:hover{transform:translateY(-3px); background:#01645d}
+    .container{max-width:1100px;margin:1.6rem auto;padding:0 1rem}
+    section.card{
+      background:var(--card);
+      border-radius:12px;
+      padding:1.6rem;
+      box-shadow:0 6px 18px rgba(2,6,23,0.06);
+      margin-bottom:1.4rem;
+      opacity:0; transform:translateY(30px);
+      transition:opacity .9s ease, transform .9s ease;
+    }
+    section.card.visible{opacity:1; transform:none}
+    h2{color:var(--teal-700); margin-bottom:.6rem}
+    .lead{color:var(--muted); font-weight:400}
+    .hero-img{width:100%;border-radius:10px;margin-top:1rem}
+    .flex{display:flex;gap:1rem;flex-wrap:wrap}
+    .col{flex:1 1 300px;min-width:260px}
+    ul.simple{padding-left:1.1rem}
+    table{width:100%;border-collapse:collapse;margin-top:.8rem}
+    th,td{border:1px solid #e6eef0;padding:.6rem;text-align:center}
+    th{background:#f0fdfa;color:var(--teal-700);font-weight:600}
+    .badge{display:inline-block;background:var(--teal-500);color:white;padding:.25rem .5rem;border-radius:6px;font-size:.85rem}
+    .gallery{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+    .gallery img{width:32%;border-radius:8px;box-shadow:0 6px 16px rgba(2,12,23,0.06)}
+    footer.site-footer{background:#03444a;color:white;text-align:center;padding:1.2rem;margin-top:1.4rem;border-top:4px solid rgba(255,255,255,0.06)}
+    .small{font-size:.9rem;color:var(--muted)}
+    .muted{color:var(--muted)}
+    .btn{background:var(--accent);color:white;padding:.6rem .9rem;border-radius:8px;text-decoration:none;display:inline-block}
+    /* contact form */
+    .form-row{display:flex;gap:.6rem;flex-wrap:wrap}
+    .form-row input, .form-row textarea, select{flex:1;padding:.6rem;border:1px solid #e2e8f0;border-radius:8px}
+    textarea{min-height:110px;resize:vertical}
+    /* references */
+    ol.refs{columns:1; padding-left:1.1rem}
+    @media(min-width:900px){ ol.refs{columns:2} .gallery img{width:32%}}
+    /* responsive */
+    @media(max-width:700px){ .gallery img{width:49%} }
+    .kicker{display:inline-block;background:#e6f7f5;color:var(--teal-700);padding:.2rem .5rem;border-radius:6px;font-weight:600}
+    .sublabel{font-size:.95rem;color:var(--muted)}
+    .card-compact{padding:1rem}
+    .link-placeholder{color:var(--accent); text-decoration:underline;}
+    /* footer small link */
+    footer a{color:#a7f3d0}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <h1>SolConecta Oaxaca</h1>
+    <p class="lead"><em>Energía limpia y comunitaria para zonas rurales con baja conectividad</em></p>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav" aria-label="Menú principal">
+    <a href="#inicio">Inicio</a>
+    <a href="#investigacion">Investigación</a>
+    <a href="#propuesta">Propuesta</a>
+    <a href="#resultados">Resultados</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#difusion">Difusión</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- INICIO -->
+    <section id="inicio" class="card">
+      <h2>Inicio</h2>
+      <p class="lead"> <span class="kicker">Proyecto</span> SolConecta Oaxaca — <span class="badge">ODS 7</span></p>
+      <p><strong>Resumen:</strong> En comunidades rurales de la Sierra Norte y la Mixteca de Oaxaca existe un rezago energético que impide el acceso a electricidad confiable. <strong>SolConecta Oaxaca</strong> propone un modelo de paneles solares comunitarios, gestionados por un comité local y con registro digital offline (AppSheet), para garantizar energía asequible, reducir emisiones y fortalecer la autonomía comunitaria.</p>
+
+      <!-- image/video -->
+      <img class="hero-img" alt="Paneles solares en comunidad" src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Solar_panels_in_a_rural_area.jpg">
+
+      <p class="sublabel">Menú: Inicio · Investigación · Propuesta · Resultados · Equipo · Contacto</p>
+    </section>
+
+    <!-- INVESTIGACIÓN -->
+    <section id="investigacion" class="card">
+      <h2>Investigación</h2>
+
+      <h3>Objetivo(s)</h3>
+      <p><strong>General:</strong> Definir un modelo comunitario de energía solar adaptado a las condiciones rurales de Oaxaca y gestionado mediante herramientas digitales accesibles.</p>
+      <p><strong>Específicos:</strong></p>
+      <ul class="simple">
+        <li>Reconocer comunidades con mayor rezago energético en la Sierra Norte y Mixteca.</li>
+        <li>Sugerir un modelo de energía solar comunitaria que sea culturalmente contextualizado y económicamente sostenible.</li>
+        <li>Usar herramientas digitales simples (AppSheet, monitores locales) para una gestión transparente del consumo.</li>
+      </ul>
+
+      <h3>Palabras clave</h3>
+      <p class="muted">1.	Energía renovable:
+Se usa porque el proyecto promueve fuentes limpias y sostenibles que reemplazan los combustibles fósiles.
+2.	Energía solar:
+Es la fuente principal del proyecto, ya que Oaxaca tiene alto potencial de radiación solar.
+3.	Paneles solares:
+Son la tecnología clave que permitirá generar electricidad en las comunidades rurales.
+4.	Energía asequible:
+Refleja el objetivo de reducir los costos energéticos y hacerla accesible para todos.
+5.	Energía sostenible:
+Representa el compromiso de usar energía que no dañe el medio ambiente ni agote recursos.
+6.	Eficiencia energética:
+Se relaciona con el uso responsable de la energía y la reducción del consumo innecesario.
+7.	Comunidades rurales:
+Delimita el contexto geográfico y social donde se aplicará la propuesta, en Oaxaca.
+8.	Electrificación rural:
+Expresa el propósito de llevar electricidad a zonas que aún carecen de este servicio.
+Energía solar · paneles solares comunitarios · Oaxaca · Sierra Norte · Mixteca · sostenibilidad energética · pobreza energética · ODS 7 · AppSheet · gestión comunitaria</p>
+
+      <h3>Desarrollo de la investigación</h3>
+
+      <h4>Introducción</h4>
+      <p>En Oaxaca, aproximadamente el <strong>5 %</strong> de la población carece de acceso a electricidad, mayoritariamente en comunidades indígenas de la Sierra Norte y la Mixteca (INEGI, 2021). Esto obliga a hogares a depender de leña, velas y diésel, lo que incrementa gastos, contamina el aire y provoca problemas respiratorios. Sin embargo, Oaxaca cuenta con un alto potencial solar (≈ <strong>5.5 kWh/m² diarios</strong>) que lo hace idóneo para soluciones fotovoltaicas.</p>
+
+      <h4>Contexto local</h4>
+      <p>Las zonas objetivo presentan dispersión geográfica, accesos limitados y baja conectividad. La extensión de la red eléctrica es costosa en estas áreas; por tanto, las micro-redes y sistemas comunitarios representan una alternativa práctica y sostenible.</p>
+
+      <h4>Relación con metas del ODS 7</h4>
+      <table aria-label="Relación metas ODS7">
+        <tr><th>Meta</th><th>Descripción</th><th>Relación con SolConecta Oaxaca</th></tr>
+        <tr><td>7.1</td><td>Acceso universal a energía moderna</td><td>Electrificación de hogares mediante paneles comunitarios</td></tr>
+        <tr><td>7.2</td><td>Aumentar participación de renovables</td><td>Uso de energía solar como fuente principal</td></tr>
+        <tr><td>7.3</td><td>Mejorar eficiencia energética</td><td>Monitoreo local y educación para reducir desperdicio</td></tr>
+      </table>
+
+      <h4>Respuestas a las preguntas de investigación</h4>
+      <ol>
+        <li><strong>Impacto económico/ambiental:</strong> Paneles comunitarios reducirían el gasto energético doméstico (estimado $150–200 MXN/mes), aumentarían horas de iluminación (+4 h/día) y podrían reducir ~300 kg CO₂/hogar/año (estimación IRENA).</li>
+        <li><strong>Gestión con AppSheet:</strong> AppSheet permite registro offline de consumo y mantenimiento; sincroniza cuando hay señal, facilitando la administración local por el Comité Solar.</li>
+        <li><strong>Barreras:</strong> económicas (costo inicial), culturales (resistencia) y técnicas (mantenimiento), mitigables con capacitación, cuotas simbólicas y apoyo institucional.</li>
+      </ol>
+
+      <h4>Datos e indicadores</h4>
+      <table>
+        <tr><th>Indicador</th><th>Valor estimado</th><th>Fuente</th></tr>
+        <tr><td>Hogares sin electricidad en Oaxaca</td><td>5 %</td><td>INEGI, 2021</td></tr>
+        <tr><td>Radiación solar promedio</td><td>5.5 kWh/m²/día</td><td>SENER, 2022</td></tr>
+        <tr><td>Reducción estimada de CO₂ por hogar</td><td>~300 kg/año</td><td>IRENA, 2023</td></tr>
+        <tr><td>Ahorro mensual estimado</td><td>$150–200 MXN</td><td>Estimación del proyecto</td></tr>
+      </table>
+
+      <h4>Gráfica de indicadores</h4>
+      <canvas id="chartIndicators" style="max-width:100%;height:260px"></canvas>
+
+      <h4>Otros datos importantes</h4>
+      <ul>
+        <li>Aliados potenciales: comunidad en este caso, donaciones .</li>
+        <li>Fuentes de financiamiento: municipio, convocatorias estatales,.</li>
+        <li>Equipo: estudiantes de ingeniería,finanzas y mercadotecnia .</li>
+      </ul>
+
+      <h4>Conclusión</h4>
+      <p>SolConecta Oaxaca demuestra que la electrificación comunitaria con paneles solares y gestión digital offline es una solución práctica, sostenible y replicable que contribuye al ODS 7 y a mejorar la calidad de vida en comunidades rurales.</p>
+
+      <h4>¿Cómo citar este trabajo? (APA)</h4>
+      <p class="small"><strong>Martínez, S., & Equipo SolConecta.</strong> (2025). <em>SolConecta Oaxaca: Modelo de energía solar comunitaria para zonas rurales sin conectividad en Oaxaca</em>. Universidad [nombre de la institución].</p>
+
+      <h4>Fuentes y referencias (30)</h4>
+      <ol class="refs">
+        <li>Banco Mundial. (2022). <em>Access to electricity database</em>.</li>
+        <li>BID. (2022). <em>Energía para el desarrollo rural</em>.</li>
+        <li>CEPAL. (2021). <em>Transición energética justa en América Latina</em>.</li>
+        <li>CFE. (2023). <em>Programa de electrificación rural</em>.</li>
+        <li>CONUEE. (2023). <em>Informe de eficiencia energética</em>.</li>
+        <li>FAO. (2020). <em>Uso de biomasa en zonas rurales</em>.</li>
+        <li>GIZ México. (2023). <em>Proyectos de energía comunitaria en México</em>.</li>
+        <li>Gobierno de Oaxaca. (2023). <em>Informe de infraestructura estatal</em>.</li>
+        <li>Greenpeace México. (2023). <em>La transición energética en México</em>.</li>
+        <li>Harvard University. (2021). <em>Rural electrification studies</em>.</li>
+        <li>IEA. (2022). <em>World Energy Outlook</em>.</li>
+        <li>INEGI. (2021). <em>Censo de Población y Vivienda</em>.</li>
+        <li>INPI. (2022). <em>Atlas de los pueblos indígenas de México</em>.</li>
+        <li>IRENA. (2023). <em>Renewable Energy Statistics</em>.</li>
+        <li>MIT Energy Lab. (2020). <em>Solar microgrids research</em>.</li>
+        <li>NREL. (2023). <em>Solar Access Report</em>.</li>
+        <li>OCDE. (2022). <em>Energy policies in Mexico</em>.</li>
+        <li>ONU. (2015). <em>Agenda 2030 para el Desarrollo Sostenible</em>.</li>
+        <li>ONUDI. (2020). <em>Energía limpia para el desarrollo</em>.</li>
+        <li>PNUD México. (2023). <em>Desigualdad energética en zonas rurales</em>.</li>
+        <li>Revista Energía y Desarrollo. (2023). <em>Eficiencia energética en regiones marginadas</em>.</li>
+        <li>Revista Tecnología Rural. (2022). <em>Innovación comunitaria en zonas rurales</em>.</li>
+        <li>SENER. (2022). <em>Inventario Nacional de Energías Renovables</em>.</li>
+        <li>SEMARNAT. (2022). <em>Impacto ambiental del uso de combustibles domésticos</em>.</li>
+        <li>Solar Power Europe. (2022). <em>Global solar report</em>.</li>
+        <li>UNAM. (2021). <em>Energías renovables en comunidades indígenas mexicanas</em>.</li>
+        <li>UNESCO. (2022). <em>Educación y energía sostenible en zonas vulnerables</em>.</li>
+        <li>Universidad de Guadalajara. (2021). <em>Proyecto de paneles solares comunitarios</em>.</li>
+        <li>Universidad Autónoma Metropolitana. (2020). <em>Gestión social de energías renovables</em>.</li>
+      </ol>
+
+    </section>
+
+    <!-- PROPUESTA -->
+    <section id="propuesta" class="card">
+      <h2>Propuesta de Innovación Digital</h2>
+
+      <h3>Descripción de la solución</h3>
+      <p><strong>SolConecta Oaxaca</strong> es un sistema comunitario de paneles solares instalados en espacios públicos (escuela o casa comunal), con baterías de almacenamiento y un <strong>monitor local</strong> (microcontrolador + pantalla LED) que muestra energía generada y disponible. Un <strong>Comité Solar Comunitario</strong> usa una app offline (AppSheet) para registrar consumo, administrar cuotas y programar mantenimientos. Beneficia a hogares, escuelas y centros de salud en comunidades rurales.</p>
+
+      <h3>Tipo de innovación</h3>
+      <p>Tecnológica, social y ambiental: combina energías limpias con gestión comunitaria y herramientas digitales accesibles.</p>
+
+      <h3>Tecnología o herramientas utilizadas</h3>
+      <ul>
+        <li><strong>Paneles solares fotovoltaicos</strong> (kits modulares).</li>
+        <li><strong>Baterías de almacenamiento</strong> para uso nocturno.</li>
+        <li><strong>Microcontroladores (Arduino / ESP32)</strong> para el monitor local.</li>
+        <li><strong>AppSheet</strong> para app offline de gestión y Google Sheets como backend.</li>
+        <li><strong>HTML/CSS</strong> para el sitio web.</li>
+        <li><strong>Canva</strong> o similar para infografías y material de difusión.</li>
+      </ul>
+
+      <h3>Impacto esperado</h3>
+      <ul>
+        <li>Reducción del gasto energético familiar estimado en $150–200 MXN/mes.</li>
+        <li>Disminución de emisiones y mejor calidad del aire interiores.</li>
+        <li>Mayor disponibilidad de horas de estudio y actividades productivas.</li>
+        <li>Fortalecimiento de capacidades técnicas locales.</li>
+      </ul>
+
+      <h3>Sostenibilidad y viabilidad</h3>
+      <p>La sostenibilidad se asegura con: cuota comunitaria simbólica, capacitación técnica periódica, mantenimientos programados y alianzas con universidades o programas estatales para reposición de equipos. El modelo puede escalarse replicando la metodología y formación en otras comunidades.</p>
+
+        </section>
+
+    <!-- RESULTADOS (avances esperados) -->
+    <section id="resultados" class="card">
+      <h2>Resultados / Avances esperados</h2>
+      <p>Resultados medibles:</p>
+      <ul>
+        <li>Porcentaje de hogares electrificados (meta piloto: 20–30 viviendas por comunidad).</li>
+        <li>Ahorro promedio mensual por hogar (estimado $150–200 MXN).</li>
+        <li>Reducción de emisiones por hogar (~300 kg CO₂/año).</li>
+        <li>Horas de estudio agregadas por hogar (+4 h/día).</li>
+      </ul>
+
+      <h3>Indicadores de éxito</h3>
+      <ul>
+        <li>Adopción por la comunidad (participación en comités ≥ 70%).</li>
+        <li>Mantenimiento regular (revisión trimestral documentada).</li>
+        <li>Sostenibilidad económica (fondo comunitario con aportaciones mensuales).</li>
+      </ul>
+
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="card">
+      <h2>Equipo</h2>
+      <p>Equipo multidisciplinario: estudiantes de ingeniería (instalación y electrónica), ciencias sociales (diagnóstico comunitario), diseño (material de difusión) y gestión de proyectos.</p>
+      <p class="small">Integrantes: [samuel, [amaro], [richard].</p>
+    </section>
+
+    <!-- CIBERSEGURIDAD Y ÉTICA -->
+    <section id="ciberseguridad" class="card">
+      <h2>Ciberseguridad y Ética</h2>
+
+      <h3>Declaración de principios</h3>
+      <p>SolConecta Oaxaca se rige por los principios de <strong>transparencia, privacidad, equidad y responsabilidad</strong>. Los datos energéticos se usan exclusivamente para gestión, mantenimiento y educación energética, y están administrados por el Comité Solar Comunitario.</p>
+
+      <h3>Medidas de seguridad digital implementadas</h3>
+      <ul>
+        <li>Almacenamiento local de datos en Google Sheets/AppSheet, evitando recolección de datos personales sensibles.</li>
+        <li>Sincronización de datos solo cuando hay conexión segura.</li>
+        <li>Control de acceso (credenciales simples para miembros del comité).</li>
+        <li>Uso de licencias abiertas (Creative Commons) para materiales educativos y gráficos.</li>
+      </ul>
+
+      <h3>Créditos de imágenes y licencias</h3>
+      <p>Imágenes de ejemplo provistas por Wikimedia Commons y recursos con licencia Creative Commons. Crearé y mantendré un listado de créditos para cada imagen usada en la versión final.</p>
+
+      <h3>Tipo de licencia del sitio</h3>
+      <p><strong>Creative Commons Atribución-NoComercial (CC BY-NC)</strong>. Permite compartir y usar con fines educativos, prohibiendo el uso comercial sin autorización.</p>
+    </section>
+
+    <!-- DIFUSIÓN Y COMUNICACIÓN -->
+    <section id="difusion" class="card">
+      <h2>Difusión y Comunicación</h2>
+
+      <h3>Estrategia digital</h3>
+      <p>Uso de redes sociales (Facebook, Instagram, X) para difusión local y académica; creación de cápsulas educativas y un boletín mensual (correo). Uso de hashtags: <strong>#SolConectaOaxaca</strong> y <strong>#EnergíaParaTodos</strong>.</p>
+
+      
+      <h3>Contáctanos</h3>
+      <p><strong>Equipo SolConecta Oaxaca</strong><br>Correo: <a href="mailto:solconectaoaxaca@gmail.com">solconectaoaxaca@gmail.com</a></p>
+
+      <h3>Formulario de contacto</h3>
+      <form id="contactForm" onsubmit="submitForm(event)" class="card-compact">
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Nombre" required>
+          <input type="email" id="email" placeholder="Correo electrónico" required>
+        </div>
+        <div class="form-row" style="margin-top:.6rem">
+          <input type="text" id="subject" placeholder="Asunto" required>
+        </div>
+        <div style="margin-top:.6rem">
+          <textarea id="message" placeholder="Mensaje" required></textarea>
+        </div>
+        <div style="margin-top:.6rem">
+          <button class="btn" type="submit">Enviar mensaje</button>
+        </div>
+        <p id="formStatus" class="small muted" style="margin-top:.6rem;display:none"></p>
+      </form>
+
+    <!-- CONCLUSIONES -->
+    <section id="conclusiones" class="card">
+      <h2>Conclusiones / Impacto</h2>
+      <p><strong>Resultados esperados:</strong> electrificación parcial de comunidades, ahorro económico, reducción de emisiones y mejoras en educación y salud.</p>
+      <p><strong>Contribución al ODS 7:</strong> SolConecta Oaxaca trabaja directamente con las metas 7.1, 7.2 y 7.3; contribuye además a ODS 3 (Salud) y ODS 13 (Acción por el clima).</p>
+      <p><strong>Reflexión ética:</strong> La tecnología debe usarse para empoderar comunidades; los datos deben administrarse con transparencia y respeto por la privacidad.</p>
+    </section>
+
+    <!-- OTROS (descargas / enlaces) -->
+    <section id="recursos" class="card">
+      <h2>Recursos y enlaces</h2>
+      <p>Enlaces de interés:</p>
+      <ul>
+        <li>Sitio web del proyecto (publicado): <a class="link-placeholder" href="#" id="projectSiteLink">[https://samuel3321-dot.github.io/samuel3321-punto.github.io/]</a></li>
+                <li>Archivo con la propuesta (PDF): <a class="link-placeholder" href="#" id="proposalPdf"></a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2025 SolConecta Oaxaca — Universidad de las Américas Puebla</p>
+    <p class="small">Licencia: Creative Commons Atribución-NoComercial (CC BY-NC). Créditos de imágenes: Wikimedia Commons / Creative Commons.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // reveal sections on scroll
+    const sections = document.querySelectorAll('section.card');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); }});
+    }, {threshold: .15});
+    sections.forEach(s => observer.observe(s));
+
+    // Chart: Indicators (example)
+    const ctx = document.getElementById('chartIndicators').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ['Hogares sin electricidad (%)','Radiación (kWh/m²)','Reducción CO₂ (kg/año)'],
+        datasets: [{
+          label: 'Indicadores (estimados)',
+          data: [5, 5.5, 300],
+          backgroundColor: ['#00bfa5','#0284c7','#00bfa5'],
+        }]
+      },
+      options: {
+        scales: {
+          y: {
+            beginAtZero:true
+          }
+        },
+        plugins: {
+          legend:{display:false}
+        }
+      }
+    });
+
+    // Contact form (client-side simulation)
+    function submitForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subj = document.getElementById('subject').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+      if(!name||!email||!subj||!msg){ status.style.display='block'; status.textContent='Por favor completa todos los campos.'; status.style.color='crimson'; return; }
+      // Simulate sending. Replace with real endpoint integration in production.
+      status.style.display='block'; status.style.color='#065f46';
+      status.textContent = 'Mensaje enviado (simulado). Para envío real, conecta el formulario a un servicio de backend.';
+      // reset
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
